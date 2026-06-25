@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sedentary Time Interactive Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Interactive algorithm demo</p>
+      <h1>Sedentary Time Calculator</h1>
+      <p class="intro">
+        Add one-minute movement bins, edit their times and steps, and see the daily window,
+        movement, invalid gaps, and sedentary time update instantly.
+      </p>
+    </header>
+
+    <section class="panel controls-panel" aria-labelledby="inputs-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">Inputs</p>
+          <h2 id="inputs-title">Movement bins and latest sync</h2>
+        </div>
+        <div class="button-row">
+          <span id="binCount" class="bin-count">6 of 20 bins</span>
+          <button id="addBinButton" class="primary-button" type="button">+ Add bin</button>
+          <button id="resetButton" class="secondary-button" type="button">Reset defaults</button>
+        </div>
+      </div>
+
+      <div id="inputGrid" class="input-grid"></div>
+      <div id="validationMessage" class="validation-message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="timeline-title">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="step-label">Timeline</p>
+          <h2 id="timeline-title">Movement bins and calculated gaps</h2>
+        </div>
+        <div class="legend" aria-label="Gap legend">
+          <span><i class="legend-line valid"></i>Valid gap &lt; 90 min</span>
+          <span><i class="legend-line invalid"></i>Invalid gap ≥ 90 min</span>
+          <span class="legend-unit">Gap values are minutes</span>
+        </div>
+      </div>
+
+      <div class="timeline-scroll">
+        <svg id="timelineSvg" class="timeline-svg" role="img" aria-labelledby="timeline-title"></svg>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Calculated totals">
+      <article class="metric-card">
+        <p>Daily window</p>
+        <strong id="dailyWindowValue">—</strong>
+        <small>First bin to latest sync</small>
+      </article>
+
+      <article class="metric-card">
+        <p>Logged movement</p>
+        <strong id="loggedMovementValue">—</strong>
+        <small id="movementBreakdown">—</small>
+      </article>
+
+      <article class="metric-card danger-card">
+        <p>Invalid time</p>
+        <strong id="invalidTimeValue">—</strong>
+        <small>Gaps at or above 90 min</small>
+      </article>
+
+      <article class="metric-card highlight-card">
+        <p>Sedentary time</p>
+        <strong id="sedentaryTimeValue">—</strong>
+        <small id="formulaValue">—</small>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
